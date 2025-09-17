@@ -1,7 +1,7 @@
 app_name = "mycustom"
 app_title = "Mycustom"
-app_publisher = "Abdul Rehman"
-app_description = "Custom logic for Sales Order workflows"
+app_publisher = "Path: your_app/your_app/api/sales_order.py"
+app_description = "Create Python File (App/Custom App):"
 app_email = "abdulrehman@gmail.com"
 app_license = "mit"
 

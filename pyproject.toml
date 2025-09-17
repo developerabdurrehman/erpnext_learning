@@ -1,9 +1,9 @@
 [project]
 name = "mycustom"
 authors = [
-    { name = "Abdul Rehman", email = "abdulrehman@gmail.com"}
+    { name = "Path: your_app/your_app/api/sales_order.py", email = "abdulrehman@gmail.com"}
 ]
-description = "Custom logic for Sales Order workflows"
+description = "Create Python File (App/Custom App):"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
