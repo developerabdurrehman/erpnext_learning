@@ -1,0 +1,35 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Sales Order",
+  "enabled": 0,
+  "modified": "2025-09-15 13:08:56.098728",
+  "module": null,
+  "name": "Sales Order - Delivery Preference Script",
+  "script": "\n\n\n\nfrappe.ui.form.on(\"Sales Order\", {\n    validate: function(frm) {\n        if (frm.doc.customer_group === \"Retail\" && !frm.doc.delivery_preference) {\n            frappe.throw(\"Delivery Preference is required for Retail customers.\");\n        }\n    }\n});\n",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Sales Order",
+  "enabled": 1,
+  "modified": "2025-09-15 15:11:06.221740",
+  "module": null,
+  "name": "deliver-preference-retail-condition",
+  "script": "frappe.ui.form.on('Sales Order', {\n    validate(frm) {\n        if (frm.doc.customer_group === \"Retail\" && frm.doc.delivery_preference) {\n            frappe.throw(\"Retail customers must select a Delivery Preference before saving.\");\n        }\n    }\n});\n",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Sales Order",
+  "enabled": 1,
+  "modified": "2025-09-16 17:19:46.076011",
+  "module": null,
+  "name": "sales_order_delivery_date_validation",
+  "script": "frappe.ui.form.on(\"Sales Order\", {\n    validate(frm) {\n        // 1) If user picked Same-Day, set today first (prevents false \"past\" errors)\n        if (frm.doc.custom_custom_delivery_preference === \"Same-Day\") {\n            frm.set_value(\"delivery_date\", frappe.datetime.get_today());\n        }\n\n        // 2) Block past delivery date (compare YYYY-MM-DD strings)\n        if (froc.delivery_datm.de && frm.doc.delivery_date < frappe.datetime.get_today()) {\n            frappe.throw(__(\"Delivery Date cannot be in the past.\"));\n        }\n    }\n});\n",
+  "view": "Form"
+ }
+]

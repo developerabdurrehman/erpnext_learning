@@ -1,0 +1,40 @@
+[
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2025-09-16 15:49:53.087929",
+  "module": null,
+  "name": "sales_order_delivery_date_validation",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Sales Order",
+  "script": "# No imports allowed in Server Script sandbox\n\n# Auto-set Same-Day\nif doc.custom_custom_delivery_preference == \"Same-Day\":\n    doc.delivery_date = frappe.utils.nowdate()\n\n# Block past dates\nif doc.delivery_date and frappe.utils.getdate(doc.delivery_date) < frappe.utils.getdate(frappe.utils.nowdate()):\n    frappe.throw(\"Delivery Date cannot be in the past.\")\n",
+  "script_type": "DocType Event"
+ },
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "After Submit",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2025-09-16 17:42:28.327796",
+  "module": null,
+  "name": "High Value Invoice Alert",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Sales Invoice",
+  "script": "# This script runs when a Sales Invoice is submitted\nif doc.grand_total > 100000:\n    frappe.get_doc({\n        \"doctype\": \"Comment\",\n        \"comment_type\": \"Comment\",\n        \"reference_doctype\": \"Sales Invoice\",\n        \"reference_name\": doc.name,\n        \"content\": \"High value invoice – notify Finance!\"\n    }).insert(ignore_permissions=True)\n",
+  "script_type": "DocType Event"
+ }
+]
